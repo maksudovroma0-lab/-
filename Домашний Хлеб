@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Пекарня «Домашний хлеб» | Ароматная выпечка с любовью</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffbf5;
+            color: #2e241f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ---------- HEADER / NAV ---------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.98);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: #a0522d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #d2691e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3b2a24;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #b97f44;
+        }
+
+        .burger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #a0522d;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(135deg, #fbe9d2 0%, #f7e0c5 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            color: #5c2e1a;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #4e3b32;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c27e3a;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(194, 126, 58, 0.3);
+        }
+
+        .btn:hover {
+            background: #a15f2a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(161, 95, 42, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 40px;
+            box-shadow: 30px 30px 30px -20px rgba(0,0,0,0.2);
+        }
+
+        /* ---------- СЕКЦИЯ О НАС ---------- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #5c2e1a;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: #d9a066;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #4a3a32;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ---------- ПРОДУКТЫ (КАРТОЧКИ) ---------- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 25px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card h3 {
+            font-size: 24px;
+            margin: 20px 0 8px;
+            color: #63381f;
+        }
+
+        .product-card p {
+            padding: 0 15px;
+            color: #7e5e4a;
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 22px;
+            color: #c27e3a;
+        }
+
+        /* ---------- ПРЕИМУЩЕСТВА ---------- */
+        .features {
+            background: #fef3e4;
+            border-radius: 60px;
+            margin: 40px 0;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 45px;
+            padding: 50px 20px;
+        }
+
+        .feature-item {
+            text-align: center;
+            max-width: 220px;
+        }
+
+        .feature-item i {
+            font-size: 50px;
+            color: #c27e3a;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* ---------- СЛАЙДЕР ОТЗЫВОВ ---------- */
+        .testimonials {
+            background: #ffffff;
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+            background: #fff7ef;
+            padding: 20px;
+        }
+
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            padding: 35px 20px;
+            animation: fade 0.8s ease;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        .testimonial-slide p {
+            font-size: 18px;
+            font-style: italic;
+            color: #4d3427;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: #b5622a;
+            margin-top: 15px;
+        }
+
+        .slider-btn {
+            background: #ebd5b3;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: 0.2s;
+            margin: 10px;
+        }
+
+        .slider-btn:hover {
+            background: #c27e3a;
+            color: white;
+        }
+
+        /* ---------- КОНТАКТЫ ---------- */
+        .contact-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            background: #fff4e8;
+            padding: 30px;
+            border-radius: 40px;
+        }
+
+        .contact-info i {
+            width: 40px;
+            color: #c27e3a;
+            font-size: 22px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-form {
+            flex: 1;
+            background: #fff4e8;
+            padding: 30px;
+            border-radius: 40px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #edd7bd;
+            border-radius: 60px;
+            font-family: 'Poppins', sans-serif;
+            background: white;
+        }
+
+        .contact-form textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: #2e241f;
+            color: #ecdac8;
+            text-align: center;
+            padding: 45px 0;
+            margin-top: 60px;
+        }
+
+        .social-links a {
+            color: #ecdac8;
+            font-size: 24px;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #e0a46b;
+        }
+
+        /* ---------- АНИМАЦИИ ---------- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* ---------- АДАПТИВ ---------- */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 44px;
+            }
+            .section-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: #fff5eb;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 60px;
+                transition: 0.4s;
+                box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+                gap: 35px;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hero .container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .about-grid {
+                flex-direction: column;
+            }
+            .contact-flex {
+                flex-direction: column;
+            }
+        }
+
+        /* Эффект появления элементов */
+        .fade-up-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .fade-up-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* сообщение после отправки */
+        .form-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <a href="#" class="logo"><i class="fas fa-bread-slice"></i> Домашний хлеб</a>
+        <div class="burger" id="burger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#products">Выпечка</a></li>
+            <li><a href="#testimonials">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ароматная выпечка<br>с любовью</h1>
+                <p>Только натуральные ингредиенты, домашние рецепты и тепло каждой булочки. Почувствуйте вкус настоящего хлеба.</p>
+                <a href="#products" class="btn">Смотреть меню →</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://avatars.mds.yandex.net/i?id=1dce847ab336862d2d9214b6149385b3_l-5249986-images-thumbs&n=13" alt="Свежая выпечка">
+            </div>
+        </div>
+    </section>
+
+    <!-- О НАС -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title fade-up-scroll">Кто мы</h2>
+            <div class="about-grid">
+                <div class="about-text fade-up-scroll">
+                    <p>Пекарня «Домашний хлеб» родилась из маленькой семейной традиции — печь хлеб по старинным рецептам, передаваемым из поколения в поколение. Мы используем только органическую муку, закваски собственного приготовления и никаких улучшителей.</p>
+                    <p>Каждое утро с 4 утра наши пекари замешивают тесто, чтобы вы могли насладиться хрустящей корочкой и нежным мякишем. Запах корицы, ванили и свежего хлеба — это наша визитная карточка. Приходите в гости или закажите доставку по городу.</p>
+                </div>
+                <div class="about-img fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=b445f2c989dae9323994e1a3ceb6e3a4_l-5346815-images-thumbs&n=13" alt="Пекарь за работой">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОДУКТЫ -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title fade-up-scroll">Наша выпечка</h2>
+            <div class="products-grid">
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=ffa832acc306e365700e990352a8c56d9a35d9f98ec4dbf6-5528343-images-thumbs&n=13" alt="Хлеб">
+                    <h3>Ржаной заварной</h3>
+                    <p>Кисло-сладкий вкус, густая корочка, идеален к супам.</p>
+                    <span class="price">180 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=4a8afa5649ea4b888720925760f0c95881a80f69-4446390-images-thumbs&n=13" alt="Круассан">
+                    <h3>Круассан с маслом</h3>
+                    <p>Слоёное тесто, сливочное масло, тает во рту.</p>
+                    <span class="price">120 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=aa0df0c0c4b23f7a7782418d3019e91b728e066c-7993564-images-thumbs&n=13" alt="Синнабон">
+                    <h3>Булочка с корицей</h3>
+                    <p>Нежная сливочная глазурь, корица, грецкий орех.</p>
+                    <span class="price">140 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=6b8f319efaea4c84704a5c6f7e3e52b2_l-5105949-images-thumbs&n=13" alt="Пирожное">
+                    <h3>Эклер с заварным кремом</h3>
+                    <p>Шоколадная глазурь, воздушное тесто, ванильный крем.</p>
+                    <span class="price">160 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=77580ee4b61af818012967f9ace877ef_l-5318071-images-thumbs&n=13" alt="Самса">
+                    <h3>Куриная</h3>
+                    <p>Нежнейше сочное мясо.</p>
+                    <span class="price">210 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=c0acdde90aebb6845af0660fbf4eff7a_l-12923543-images-thumbs&n=13" alt="Лаваш">
+                    <h3>Класический (армянский)</h3>
+                    <p>Мягкий пшеничный на деревенской сметане.</p>
+                    <span class="price">130 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=06f4f1e3f46b7299ed747abec09ceddb7823c558-16307997-images-thumbs&n=13" alt="Пирог">
+                    <h3>Вишневый</h3>
+                    <p>Кисло-сладкий вкус, хрустящая корочка, идеален к чаю.</p>
+                    <span class="price">200 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=597dc767d9bd3792bc6bb4325c8f97898bf976fb-5243009-images-thumbs&n=13" alt="Пирожки">
+                    <h3>Картошка с грибами</h3>
+                    <p>Нежное кортофельное пюре с кусочками бабушкиных грибов.</p>
+                    <span class="price">70 ₽</span>
+                </div>
+                <div class="product-card fade-up-scroll">
+                    <img src="https://avatars.mds.yandex.net/i?id=8c11e7b96176992d5a85ddc846117f613e0ab152-5426889-images-thumbs&n=13" alt="Рулет">
+                    <h3>С маком</h3>
+                    <p>Сладко - карамельный.</p>
+                    <span class="price">250 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <div class="container features">
+        <div class="features-grid">
+            <div class="feature-item fade-up-scroll"><i class="fas fa-seedling"></i><h4>Натурально</h4><p>Без консервантов и усилителей</p></div>
+            <div class="feature-item fade-up-scroll"><i class="fas fa-hand-holding-heart"></i><h4>Ручная работа</h4><p>Каждое изделие с душой</p></div>
+            <div class="feature-item fade-up-scroll"><i class="fas fa-truck"></i><h4>Доставка</h4><p>По городу за 2 часа</p></div>
+            <div class="feature-item fade-up-scroll"><i class="fas fa-store"></i><h4>Своя пекарня</h4><p>Приходите на экскурсию</p></div>
+        </div>
+    </div>
+
+    <!-- ОТЗЫВЫ СЛАЙДЕР -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title fade-up-scroll">Что говорят гости</h2>
+            <div class="slider-container fade-up-scroll">
+                <div class="testimonial-slide active">
+                    <p>«Лучший хлеб в городе! Круассаны просто тают во рту. Всем рекомендую эту уютную пекарню. Особенно радуют утренние скидки»</p>
+                    <div class="customer-name">— Елизавета, постоянный клиент</div>
+                </div>
+                <div class="testimonial-slide">
+                    <p>«Заказывали каравай на юбилей — восторг! Очень красиво оформили, и вкус невероятный. Теперь только к вам»</p>
+                    <div class="customer-name">— Алексей и Марина</div>
+                </div>
+                <div class="testimonial-slide">
+                    <p>«Обожаю их булочки с корицей. Аромат на весь офис! И доставка быстрая, всегда горячие»</p>
+                    <div class="customer-name">— Ольга, бизнес-леди</div>
+                </div>
+                <div style="text-align:center; margin-top: 20px;">
+                    <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title fade-up-scroll">Свяжитесь с нами</h2>
+            <div class="contact-flex">
+                <div class="contact-info fade-up-scroll">
+                    <p><i class="fas fa-map-marker-alt"></i> г. Черемхово, ул. Ленина, 26</p>
+                    <p><i class="fas fa-phone-alt"></i> +7 952 614 99 42</p>
+                    <p><i class="fas fa-envelope"></i> domashniy.hleb001@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Пн–Вс: 08:00 – 21:00</p>
+                </div>
+                <div class="contact-form fade-up-scroll">
+
+                    <form id="feedbackForm" action="https://formspree.io/f/xwvzylqa" method="POST">
+                        <input type="text" name="name" placeholder="Ваше имя" id="nameInput" required>
+                        <input type="email" name="email" placeholder="E-mail" id="emailInput" required>
+                        <textarea name="message" rows="4" placeholder="Ваше сообщение..." id="msgInput" required></textarea>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+        </div>
+        <p style="margin-top: 30px;">© 2026 Пекарня «Домашний хлеб» — Вкус, который возвращает домой</p>
+    </div>
+</footer>
+
+<script>
+    // БУРГЕР-МЕНЮ
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // СЛАЙДЕР ОТЗЫВОВ
+    const slides = document.querySelectorAll('.testimonial-slide');
+    let currentSlide = 0;
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+        });
+    }
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    });
+
+    // АНИМАЦИЯ ПРИ СКРОЛЛЕ
+    const fadeElements = document.querySelectorAll('.fade-up-scroll');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // ОТПРАВКА НА FORMSPREE ЧЕРЕЗ AJAX (без перезагрузки)
+    const form = document.getElementById('feedbackForm');
+    const messageDiv = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Отправка...';
+        submitBtn.disabled = true;
+        messageDiv.className = 'form-message';
+        messageDiv.style.display = 'none';
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                messageDiv.textContent = 'Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.';
+                messageDiv.classList.add('success');
+                form.reset();
+            } else {
+                const data = await response.json();
+                messageDiv.textContent = data.errors ? data.errors.map(err => err.message).join(', ') : 'Ошибка при отправке. Попробуйте позже.';
+                messageDiv.classList.add('error');
+            }
+        } catch (error) {
+            console.error('Ошибка:', error);
+            messageDiv.textContent = 'Не удалось отправить сообщение. Проверьте подключение к интернету.';
+            messageDiv.classList.add('error');
+        } finally {
+            messageDiv.style.display = 'block';
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+
+            setTimeout(() => {
+                if (messageDiv.style.display === 'block') {
+                    messageDiv.style.opacity = '0';
+                    setTimeout(() => {
+                        messageDiv.style.display = 'none';
+                        messageDiv.style.opacity = '';
+                    }, 500);
+                }
+            }, 5000);
+        }
+    });
+
+    // плавный скролл
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            if (targetId && targetId !== '') {
+                const target = document.getElementById(targetId);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
